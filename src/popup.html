@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Scout — Settings</title>
+    <style>
+      :root {
+        --indigo: #4f46e5;
+        --violet: #7c3aed;
+        --ink: #1c2333;
+        --muted: #6b7280;
+        --line: #e4e7ef;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 340px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        color: var(--ink);
+        background: #f7f8fc;
+      }
+      .ph {
+        background: linear-gradient(120deg, var(--indigo), var(--violet));
+        color: #fff;
+        padding: 14px 16px;
+      }
+      .ph h1 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: 0.2px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ph p {
+        margin: 4px 0 0;
+        font-size: 11.5px;
+        opacity: 0.9;
+      }
+      .body {
+        padding: 14px 16px 18px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      label.lbl {
+        display: block;
+        font-weight: 700;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 11px;
+        margin: 3px 0 0;
+      }
+      select,
+      input[type="number"],
+      textarea {
+        width: 100%;
+        padding: 8px 9px;
+        font-size: 13px;
+        border: 1px solid #d6dae6;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        font-family: inherit;
+      }
+      select:focus,
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      }
+      .row2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      textarea {
+        min-height: 64px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+      .brand-approved label.lbl {
+        color: #15803d;
+      }
+      .brand-blocked label.lbl {
+        color: #b91c1c;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      button.save {
+        flex: 1;
+        padding: 9px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(120deg, var(--indigo), var(--violet));
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button.save:hover {
+        filter: brightness(1.05);
+      }
+      .saved {
+        font-size: 12px;
+        font-weight: 600;
+        color: #15803d;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .saved.show {
+        opacity: 1;
+      }
+      .foot {
+        margin-top: 12px;
+        font-size: 10.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .foot a {
+        color: var(--indigo);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ph">
+      <h1><span>🔎</span> Seller Scout</h1>
+      <p>Settings, defaults & brand gating lists</p>
+    </div>
+
+    <div class="body">
+      <div class="field">
+        <label class="lbl" for="currency">Currency</label>
+        <select id="currency">
+          <option value="auto">Auto (follow marketplace)</option>
+          <option value="USD">USD $ (US)</option>
+          <option value="GBP">GBP £ (UK)</option>
+          <option value="CAD">CAD $ (CA)</option>
+          <option value="EUR">EUR € (DE)</option>
+        </select>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="referralPct">Referral %</label>
+          <input id="referralPct" type="number" min="0" max="100" step="0.5" />
+          <p class="hint">Default 15%</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="sizeTier">FBA size tier</label>
+          <select id="sizeTier"></select>
+        </div>
+      </div>
+
+      <div class="field brand-approved">
+        <label class="lbl" for="approvedBrands">Approved brands</label>
+        <textarea
+          id="approvedBrands"
+          placeholder="One brand per line&#10;e.g. Acme&#10;Globex"
+        ></textarea>
+        <p class="hint">Panel turns green when the page brand matches.</p>
+      </div>
+
+      <div class="field brand-blocked">
+        <label class="lbl" for="blockedBrands">Blocked / gated brands</label>
+        <textarea
+          id="blockedBrands"
+          placeholder="One brand per line&#10;e.g. Nike&#10;Apple"
+        ></textarea>
+        <p class="hint">Panel turns red. Blocked always wins over approved.</p>
+      </div>
+
+      <div class="actions">
+        <button class="save" id="save">Save settings</button>
+        <span class="saved" id="saved">✓ Saved</span>
+      </div>
+
+      <p class="foot">
+        100% on-device. No login, no servers, no tracking. Fees shown in the
+        panel are <strong>estimates</strong> only — confirm in Seller Central.
+      </p>
+    </div>
+
+    <script src="selectors.js"></script>
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

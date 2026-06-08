@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Seller Scout: Amazon Reseller Check</title>
+<style>
+  :root { --indigo:#4f46e5; --violet:#7c3aed; --ink:#1c2333; --muted:#5b6172; --line:#e6e8f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#f6f7fb; line-height:1.6; }
+  header { background:linear-gradient(120deg,var(--indigo),var(--violet)); color:#fff; padding:48px 24px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header h1 { margin:0; font-size:30px; letter-spacing:-.3px; display:flex; align-items:center; gap:12px; }
+  header p { margin:10px 0 0; opacity:.92; font-size:15px; }
+  main { max-width:760px; margin:-28px auto 60px; background:#fff; border:1px solid var(--line);
+    border-radius:16px; padding:34px 40px; box-shadow:0 16px 40px rgba(31,35,64,.08); }
+  h2 { font-size:19px; margin:30px 0 10px; }
+  h2:first-child { margin-top:0; }
+  p, li { color:var(--ink); font-size:15px; }
+  .muted { color:var(--muted); font-size:13.5px; }
+  ul { padding-left:20px; }
+  .pill { display:inline-block; background:#eef2ff; color:#4338ca; font-weight:700; font-size:12px;
+    padding:3px 10px; border-radius:999px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f7f8fc; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); }
+  .callout { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:14px 16px; color:#15803d; font-weight:600; }
+  a { color:var(--indigo); }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:0 24px 50px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🔎 Privacy Policy</h1>
+    <p>Seller Scout — Amazon Reseller Check</p>
+  </div>
+</header>
+
+<main>
+  <p class="muted"><strong>Effective date:</strong> <strong>[YYYY-MM-DD]</strong> &nbsp;·&nbsp;
+     <span class="pill">No data leaves your device</span></p>
+
+  <h2>The short version</h2>
+  <div class="callout">
+    Seller Scout does not collect, transmit, sell, or share any data. Everything it does happens
+    locally in your browser. There are no servers, no accounts, no analytics, and no tracking.
+  </div>
+
+  <h2>What the extension does</h2>
+  <p>
+    Seller Scout runs only on Amazon product pages (amazon.com, amazon.co.uk, amazon.ca, amazon.de).
+    When you open a product page, the extension reads that page's existing content (the DOM) — title,
+    price, brand, Best Sellers Rank, Buy Box seller, and offer count — to compute an on-screen analysis:
+    a demand tier, an "Amazon on listing?" flag, a seller count, and an estimated profit/margin/ROI.
+    This reading happens entirely within your browser tab.
+  </p>
+
+  <h2>What we store, and where</h2>
+  <p>
+    The only data the extension stores is <strong>your own settings</strong> — your chosen currency,
+    default referral percentage, FBA size tier, the panel's collapsed state, and your two brand lists
+    ("approved brands" and "blocked brands"). These are saved with
+    <code>chrome.storage.local</code>, which keeps them on your device. They are never uploaded.
+  </p>
+
+  <h2>What we do NOT do</h2>
+  <ul>
+    <li>We do not make any network requests. The extension has no remote code and no backend.</li>
+    <li>We do not use cookies, analytics, advertising, fingerprinting, or any tracking.</li>
+    <li>We do not collect personal information, browsing history, or your Amazon account data.</li>
+    <li>We do not sell or share data with third parties — there is no data to sell.</li>
+  </ul>
+
+  <h2>Permissions, explained</h2>
+  <table>
+    <tr><th>Permission</th><th>Why it's needed</th></tr>
+    <tr><td><code>storage</code></td>
+        <td>To save your settings and brand lists locally on your device. Nothing is transmitted.</td></tr>
+    <tr><td><code>host_permissions</code><br>(amazon.com, .co.uk, .ca, .de)</td>
+        <td>So the content script can read the product-page DOM on those four Amazon marketplaces to
+            compute the analysis. The extension runs nowhere else.</td></tr>
+  </table>
+
+  <h2>Data retention &amp; deletion</h2>
+  <p>
+    Your settings persist until you delete them. To remove everything Seller Scout has stored, you can:
+  </p>
+  <ul>
+    <li>Clear the lists/fields in the extension popup and save, or</li>
+    <li>Right-click the toolbar icon → <em>Remove from Chrome…</em>, which deletes all of its local storage, or</li>
+    <li>Use Chrome's <em>Settings → Privacy → Clear browsing data</em> for the extension.</li>
+  </ul>
+
+  <h2>Fee estimates disclaimer</h2>
+  <p>
+    Profit, margin, ROI, and FBA fees shown by Seller Scout are <strong>estimates</strong> produced by a
+    built-in fee table for quick triage. They are not official Amazon figures. Always confirm fees in
+    Amazon Seller Central before purchasing inventory.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy changes, the effective date above will be updated. Material changes will be reflected
+    in the extension's store listing.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about privacy? Contact <a href="mailto:[your-email@example.com]">[your-email@example.com]</a>
+    or open an issue at <a href="[your-repo-url]">[your-repo-url]</a>.
+  </p>
+</main>
+
+<footer>
+  © <strong>[Year]</strong> <strong>[Your Name / Company]</strong> · Seller Scout is an independent tool and is
+  not affiliated with, endorsed by, or sponsored by Amazon.
+</footer>
+</body>
+</html>

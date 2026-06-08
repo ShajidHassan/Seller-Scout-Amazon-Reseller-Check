@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Seller Scout — Profit calculator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { display: flex; align-items: center; color: #fff; position: relative;
+    background: linear-gradient(125deg, #4338ca 0%, #6d28d9 55%, #7c3aed 100%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .35; }
+  .glow.a { width: 460px; height: 460px; background: #34d399; top: -120px; right: 360px; }
+  .glow.b { width: 380px; height: 380px; background: #38bdf8; bottom: -120px; left: -80px; }
+  .left { width: 560px; padding: 0 64px; z-index: 2; }
+  .badge-kicker { display: inline-block; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.16); font-size: 14px; font-weight: 700; letter-spacing: .4px; margin-bottom: 22px; }
+  .left h1 { font-size: 52px; line-height: 1.08; font-weight: 800; letter-spacing: -1px; }
+  .left h1 .accent { color: #6ee7b7; }
+  .left p.lead { margin-top: 20px; font-size: 21px; line-height: 1.5; color: #e9e7ff; max-width: 470px; }
+  .ticks { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .tick { font-size: 17px; display: flex; align-items: center; gap: 10px; color: #f1f0ff; }
+  .tick .dot { width: 22px; height: 22px; border-radius: 50%; background: #34d399; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #064e3b; font-weight: 800; }
+  .stage { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+  .browser { width: 600px; height: 660px; background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(20,16,60,.45); position: relative; color: #0f1111; }
+  .chrome-bar { height: 42px; background: #f1f3f4; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid #e3e6e8; }
+  .chrome-bar .d { width: 12px; height: 12px; border-radius: 50%; }
+  .chrome-bar .d.r { background: #ff5f57; } .chrome-bar .d.y { background: #febc2e; } .chrome-bar .d.g { background: #28c840; }
+  .url { margin-left: 12px; flex: 1; height: 24px; background: #fff; border-radius: 12px; border: 1px solid #e3e6e8; font-size: 12px; color: #5f6368; display: flex; align-items: center; padding: 0 12px; }
+  .amz { padding: 22px 26px; display: flex; gap: 22px; }
+  .amz .photo { width: 190px; height: 190px; border-radius: 10px; background: linear-gradient(135deg,#1f2937,#374151); flex: none; position: relative; }
+  .amz .photo:after { content: "🎧"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .amz .info { flex: 1; }
+  .amz .info .t { font-size: 17px; line-height: 1.3; color: #0f1111; font-weight: 500; }
+  .amz .brandlink { color: #007185; font-size: 13px; margin-top: 6px; display: inline-block; }
+  .price { margin-top: 12px; }
+  .price .big { font-size: 28px; color: #0f1111; font-weight: 400; }
+  .price .big sup { font-size: 14px; top: -11px; }
+  .panel { position: absolute; top: 52px; right: 18px; width: 304px; background: #fff;
+    border: 1px solid #e4e7ef; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 18px 44px rgba(31,35,64,.28); font-size: 13px; color: #1c2333; }
+  .ph { display: flex; align-items: center; justify-content: space-between; padding: 11px 13px; background: linear-gradient(120deg,#4f46e5,#7c3aed); color: #fff; }
+  .ph .bm { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
+  .ph .ic { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.18); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .pb { padding: 12px 13px 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+  .row .lab { color: #6b7280; font-size: 12px; }
+  .row .val { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .pill { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.med { background: #dbeafe; color: #1d4ed8; } .pill.green { background: #dcfce7; color: #15803d; }
+  .divider { height: 1px; background: #eef0f6; margin: 11px 0; }
+  .calchead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .calchead .ti { font-weight: 700; font-size: 12.5px; }
+  .estpill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #b45309; background: #fef3c7; padding: 2px 7px; border-radius: 999px; }
+  .inputrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .inputrow .l { font-size: 12px; color: #6b7280; }
+  .inbox { display: flex; align-items: center; border: 1px solid #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.15); border-radius: 8px; overflow: hidden; width: 120px; }
+  .inbox .pfx { padding: 0 6px 0 9px; color: #6b7280; font-weight: 600; }
+  .inbox .v { padding: 7px 9px 7px 0; font-size: 13px; font-weight: 600; color: #1c2333; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .stat { background: #f7f8fc; border: 1px solid #eef0f6; border-radius: 9px; padding: 7px 9px; display: flex; flex-direction: column; gap: 1px; }
+  .stat .sl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px; color: #9ca3af; font-weight: 700; }
+  .stat .sv { font-size: 15px; font-weight: 700; }
+  .stat .sv.pos { color: #15803d; } .stat .sv.ink { color: #1c2333; }
+  .feenote { margin-top: 9px; font-size: 10.5px; line-height: 1.4; color: #8a91a3; }
+</style>
+</head>
+<body>
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="left">
+    <span class="badge-kicker">PROFIT ESTIMATOR</span>
+    <h1>Profit, margin &amp; ROI <span class="accent">before you buy.</span></h1>
+    <p class="lead">Type your buy cost. Seller Scout reads the live sell price, estimates the FBA fee, and shows the numbers that matter.</p>
+    <div class="ticks">
+      <div class="tick"><span class="dot">✓</span> Auto-reads the on-page price</div>
+      <div class="tick"><span class="dot">✓</span> Built-in fee table · editable referral %</div>
+      <div class="tick"><span class="dot">✓</span> Fees clearly labeled as estimates</div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="browser">
+      <div class="chrome-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span>
+        <span class="url">amazon.com/dp/B0SCOUT003</span></div>
+      <div class="amz">
+        <div class="photo"></div>
+        <div class="info">
+          <div class="t">Acme Pro Wireless Noise-Cancelling Headphones (Midnight Blue)</div>
+          <a class="brandlink">Visit the Acme Store</a>
+          <div class="price"><span class="big"><sup>$</sup>129<sup>99</sup></span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="bm"><span class="ic">🔎</span> Seller Scout</span><span class="ic">–</span></div>
+        <div class="pb">
+          <div class="row"><span class="lab">Demand (rank)</span><span class="val"><span class="pill med">Medium</span></span></div>
+          <div class="row"><span class="lab">Amazon on listing?</span><span class="val"><span class="pill green">3rd-party seller</span></span></div>
+          <div class="row"><span class="lab">Sell price</span><span class="val">$129.99</span></div>
+          <div class="divider"></div>
+          <div class="calchead"><span class="ti">Profit estimator</span><span class="estpill">estimate</span></div>
+          <div class="inputrow"><span class="l">Buy cost</span><span class="inbox"><span class="pfx">$</span><span class="v">62.00</span></span></div>
+          <div class="results">
+            <div class="stat"><span class="sl">Profit</span><span class="sv pos">$43.74</span></div>
+            <div class="stat"><span class="sl">Margin</span><span class="sv pos">33.6%</span></div>
+            <div class="stat"><span class="sl">ROI</span><span class="sv pos">70.5%</span></div>
+            <div class="stat"><span class="sl">Est. fees</span><span class="sv ink">$24.25</span></div>
+          </div>
+          <div class="feenote">Fees are ESTIMATES: 15% referral + Standard (medium) FBA. Verify in Seller Central.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

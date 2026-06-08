@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Seller Scout — Amazon Reseller Check",
+  "version": "1.0.0",
+  "description": "On-page reseller analysis for Amazon: sales-rank tier, Amazon-on-listing flag, seller count, FBA profit estimator, and brand gating notes. 100% on-device.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.amazon.com/*",
+    "https://www.amazon.co.uk/*",
+    "https://www.amazon.ca/*",
+    "https://www.amazon.de/*"
+  ],
+  "action": {
+    "default_title": "Seller Scout — settings",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com/*",
+        "https://www.amazon.co.uk/*",
+        "https://www.amazon.ca/*",
+        "https://www.amazon.de/*"
+      ],
+      "js": ["src/selectors.js", "src/calc.js", "src/storage.js", "src/content.js"],
+      "css": ["src/panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
