@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Build artifact (regenerate with scripts/build.sh)
+reseller-scan.zip
+
+# Temp / editor
+*.log
+.idea/
+.vscode/

@@ -7,7 +7,7 @@ Copy-paste the fields below straight into the Web Store dashboard. Anything in
 ---
 
 ## Publisher display name
-**[Your Name or Company]**
+**Shajid Hassan**
 
 ---
 
@@ -151,14 +151,14 @@ In **Privacy practices**, set the following:
 Host `docs/privacy.html` (e.g. on GitHub Pages) and paste the URL here:
 
 ```
-[https://your-username.github.io/seller-scout/privacy.html]
+https://shajidhassan.github.io/Seller-Scout-Amazon-Reseller-Check/privacy.html
 ```
 
 ### Privacy policy text (for reference / inline use)
 
 ```
 Seller Scout — Amazon Reseller Check — Privacy Policy
-Effective date: [YYYY-MM-DD]
+Effective date: 2026-06-08
 
 Seller Scout does not collect, transmit, sell, or share any data. All of its
 work happens locally in your browser. There are no servers, no accounts, no
@@ -188,7 +188,7 @@ Chrome to delete all locally stored data.
 Fee estimates: Profit, margin, ROI, and FBA fees are estimates for quick
 triage, not official Amazon figures. Confirm in Seller Central.
 
-Contact: [your-email@example.com]
+Contact: shajidhassan4@gmail.com
 ```
 
 ---
